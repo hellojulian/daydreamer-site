@@ -104,7 +104,7 @@ def prepare_html(raw, path):
             script.decompose()
     for a in soup.find_all("a", href=True):
         if a.get_text(" ", strip=True) in {"Download Daydreamer for Mac", "Download for Mac", "Start free today"}:
-            a["href"] = "https://github.com/hellojulian/daydreamer-releases/releases/download/v0.1.3/daydreamer-0.1.3-arm64.dmg"
+            a["href"] = "https://github.com/hellojulian/daydreamer-releases/releases/download/v0.1.4/daydreamer-0.1.4-arm64.dmg"
             continue
         href = a["href"]
         target = urlsplit(urljoin(SOURCE + path, href))
