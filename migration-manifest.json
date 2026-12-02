@@ -1,0 +1,25 @@
+{
+  "source": "https://abundant-customers-510927.framer.app",
+  "destination": "https://hellojulian.github.io/daydreamer-site",
+  "pages": [
+    "/",
+    "/features",
+    "/about",
+    "/contact",
+    "/imprint",
+    "/privacy",
+    "/styleguide",
+    "/customers",
+    "/blog",
+    "/changelog",
+    "/customers/northwind-outdoor",
+    "/customers/copperpot-kitchen",
+    "/customers/spoke-and-chain",
+    "/blog/how-to-read-a-rank-drop-before-it-costs-you-traffic",
+    "/blog/what-40-000-prompts-taught-us-about-ai-answers",
+    "/blog/introducing-the-morning-brief",
+    "/blog/five-keyword-groups-every-online-store-should-track"
+  ],
+  "assets": 230,
+  "assetBytes": 25034688
+}
