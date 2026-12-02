@@ -17,6 +17,14 @@
     return url;
   };
 
+  // Keep Motion's pointer-up routing from racing with native page navigation.
+  for (const type of ["pointerdown", "pointerup"]) {
+    window.addEventListener(type, (event) => {
+      const a = event.target.closest?.("a[href]");
+      if (a && normalise(a.getAttribute("href"))) event.stopImmediatePropagation();
+    }, true);
+  }
+
   document.addEventListener("click", (event) => {
     const a = event.target.closest?.("a[href]");
     if (!a) return;
