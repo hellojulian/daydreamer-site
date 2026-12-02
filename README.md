@@ -3,7 +3,6 @@
 Static migration of the public Daydreamer marketing website to GitHub Pages.
 
 - Website: https://daydreamer.studiohola.au/
-- Original published design: https://abundant-customers-510927.framer.app/
 - Mac downloads: https://github.com/hellojulian/daydreamer-releases/releases
 
 This repository contains website files and public assets. The Daydreamer application source remains in its separate private repository.
