@@ -16,8 +16,8 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site" / "daydreamer-site"
 SOURCE = "https://abundant-customers-510927.framer.app"
-BASE = "/daydreamer-site"
-PUBLIC = "https://hellojulian.github.io" + BASE
+BASE = ""
+PUBLIC = "https://daydreamer.studiohola.au"
 ASSET_HOSTS = {"framerusercontent.com", "fonts.gstatic.com", "fonts.googleapis.com"}
 ABSOLUTE = re.compile(r'https?://[^\s<>"\'`\\)]+')
 MODULE = re.compile(r'["\'`]((?:\./|\.\./)[^"\'`\s]+\.mjs(?:\?[^"\'`\s]*)?)["\'`]')
@@ -86,7 +86,7 @@ def patch_main(text):
     assert edits == 1, "Review changed editor runtime before exporting"
     text, edits = re.subn(r'\(function\(\)\{X&&i\(\(\)=>\{v\(document\.getElementById\(`__framer-badge-container`\).*?\}\)\}\)\(\)', '', text)
     assert edits == 1, "Review changed badge runtime before exporting"
-    # Route tables must include the Pages project prefix, including client hydration.
+    # Route tables follow the deployment base, including client hydration.
     text = re.sub(r'path:`/([^`]*)`', lambda m: 'path:`' + BASE + '/' + m[1] + '`', text)
     return text.replace(SOURCE, PUBLIC)
 

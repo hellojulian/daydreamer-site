@@ -7,5 +7,6 @@ source = root / "site" / "daydreamer-site"
 destination = root / "docs"
 shutil.copytree(source, destination, dirs_exist_ok=True)
 (destination / ".nojekyll").touch()
-(destination / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://hellojulian.github.io/daydreamer-site/sitemap.xml\n")
+(destination / "CNAME").write_text("daydreamer.studiohola.au\n")
+(destination / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://daydreamer.studiohola.au/sitemap.xml\n")
 print("Prepared GitHub Pages files")

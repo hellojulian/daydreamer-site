@@ -1,6 +1,6 @@
-/* GitHub Pages project-path navigation, without Framer hosting or editor services. */
+/* Custom-domain navigation, without Framer hosting or editor services. */
 (() => {
-  const base = "/daydreamer-site";
+  const base = "";
   const sourceHost = "abundant-customers-510927.framer.app";
   const download = "https://github.com/hellojulian/daydreamer-releases/releases/download/v0.1.3/daydreamer-0.1.3-arm64.dmg";
   const normalise = (href) => {
