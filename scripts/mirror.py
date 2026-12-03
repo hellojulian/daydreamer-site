@@ -18,6 +18,7 @@ OUT = ROOT / "site" / "daydreamer-site"
 SOURCE = "https://abundant-customers-510927.framer.app"
 BASE = ""
 PUBLIC = "https://daydreamer.studiohola.au"
+DOWNLOAD = "https://github.com/hellojulian/daydreamer-releases/releases/download/v0.1.4/daydreamer-0.1.4-arm64.dmg"
 ASSET_HOSTS = {"framerusercontent.com", "fonts.gstatic.com", "fonts.googleapis.com"}
 ABSOLUTE = re.compile(r'https?://[^\s<>"\'`\\)]+')
 MODULE = re.compile(r'["\'`]((?:\./|\.\./)[^"\'`\s]+\.mjs(?:\?[^"\'`\s]*)?)["\'`]')
@@ -71,6 +72,8 @@ def replacement_text(text):
         return BASE + "/" + assets[url] if url in assets else raw
 
     text = ABSOLUTE.sub(replace, text)
+    # Hydrated Framer components must use the current public download too.
+    text = re.sub(r'https://github\.com/hellojulian/daydreamer(?:-releases)?/releases/download/[^\s<>"\'`\\)]+\.dmg', DOWNLOAD, text)
     text = text.replace("Anything else? Write to hello@tidemark.example and a person replies within a day.",
                         "Still curious? Say hello at hi@studiohola.au.")
     text = text.replace("Explain what gets published, who can view it, how long links last and how to disable them. Cloudflare’s database product name adds little.",
@@ -104,7 +107,7 @@ def prepare_html(raw, path):
             script.decompose()
     for a in soup.find_all("a", href=True):
         if a.get_text(" ", strip=True) in {"Download Daydreamer for Mac", "Download for Mac", "Start free today"}:
-            a["href"] = "https://github.com/hellojulian/daydreamer-releases/releases/download/v0.1.4/daydreamer-0.1.4-arm64.dmg"
+            a["href"] = DOWNLOAD
             continue
         href = a["href"]
         target = urlsplit(urljoin(SOURCE + path, href))
@@ -162,6 +165,11 @@ def main():
             text = re.sub(r'\n?//# sourceMappingURL=.*', '', text)
             data = text.encode("utf-8")
         target.write_bytes(data)
+    # Remove stale generated assets so repeat exports don't retain old runtimes.
+    expected_assets = set(assets.values())
+    for old in (OUT / "assets").rglob("*"):
+        if old.is_file() and old.relative_to(OUT).as_posix() not in expected_assets:
+            old.unlink()
     for path, raw in pages.items():
         target = OUT / path.strip("/") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
