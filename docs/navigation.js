@@ -2,7 +2,7 @@
 (() => {
   const base = "";
   const sourceHost = "abundant-customers-510927.framer.app";
-  const download = "https://github.com/hellojulian/daydreamer-releases/releases/download/v0.1.4/daydreamer-0.1.4-arm64.dmg";
+  const download = "https://github.com/hellojulian/daydreamer-releases/releases/download/v0.1.5/daydreamer-0.1.5-arm64.dmg";
   const normalise = (href) => {
     if (!href || /^(mailto:|tel:|javascript:)/i.test(href)) return null;
     // Framer emits ./privacy from extensionless routes; Pages uses directories.
