@@ -6,7 +6,7 @@ Daydreamer is an AI-powered travel planner for macOS, designed to turn the place
 
 [Explore the website](https://daydreamer.studiohola.au/) · [Download for macOS](https://github.com/hellojulian/daydreamer-releases/releases)
 
-![Daydreamer visual itinerary for São Paulo](assets/daydreamer-hero.webp)
+![Daydreamer visual itinerary for São Paulo](readme-images/hero-rounded.svg)
 
 ## From curiosity to itinerary
 
