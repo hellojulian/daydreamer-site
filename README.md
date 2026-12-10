@@ -17,6 +17,10 @@ Daydreamer is an AI-powered travel planner for macOS, designed to turn the place
 - **Contextual maps and place details** — get a sense of where you're going and what makes each stop interesting.
 - **Share your plans** — publish an itinerary to the web so others can explore it with you.
 
+## Design and development
+
+An independent Studio Hola product by Jules Conway. I designed and built the planning experience from conversational discovery and voice interaction through to visual itineraries, maps and sharing. The key design decision was to make AI-generated recommendations editable, contextual and visually navigable rather than leaving them trapped in a conversational transcript.
+
 ## About this repository
 
 This repository hosts Daydreamer's public marketing website and assets on GitHub Pages. The desktop application's source code is maintained separately in a private repository.
